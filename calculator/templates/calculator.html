@@ -19,29 +19,45 @@
 <button onclick="calculate('-')">-</button>
 <button onclick="calculate('*')">*</button>
 <button onclick="calculate('/')">/</button>
+<button onclick="clearAll()">C</button>
 
 <h3 id="result">Result:</h3>
+</div>
+</center>
 
 <script>
 function calculate(op) {
-    let a = Number(document.getElementById("n1").value);
-    let b = Number(document.getElementById("n2").value);
-    let r;
+    var x = document.getElementById("n1").value;
+    var y = document.getElementById("n2").value;
+    var a = Number(x);
+    var b = Number(y);
+    var r;
 
-    if (op == '+')
-        r = a + b;
-    else if (op == '-')
-        r = a - b;
-    else if (op == '*')
-        r = a * b;
-    else if (op == '/')
-        r = b != 0 ? a / b : "Cannot divide by zero";
+    switch (op) {
+        case '+':
+            r = a + b;
+            break;
+        case '-':
+            r = a - b;
+            break;
+        case '*':
+            r = a * b;
+            break;
+        case '/':
+            r = b != 0 ? a / b : "Cannot divide by zero";
+            break;
+    }
+
+    r = (x == "" || y == "") ? "Enter both numbers" : r;
 
     document.getElementById("result").innerHTML = "Result: " + r;
 }
-</script>
-</div>
 
-</center>
+function clearAll() {
+    document.getElementById("n1").value = "";
+    document.getElementById("n2").value = "";
+    document.getElementById("result").innerHTML = "Result:";
+}
+</script>
 </body>
 </html>
